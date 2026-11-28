@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="t d">
+<title id="t">How a leave request moves a balance</title>
+<desc id="d">Events travel from the request and approval services through EventBridge and SQS to the balance Lambda, which writes to PostgreSQL. Submitted: 3 days held, available 21 to 18. Approved: hold released and 3 days deducted. Cancelled: 3 days refunded, available back to 21. A repeated approved event is detected in processed_events and changes nothing.</desc>
+<style>
+  .bg { fill: #001E2B; }
+  .title { font: 700 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #E8F1F2; }
+  .sub { font: 400 13.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #9DB3BB; }
+  .tag { font: 700 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #001E2B; letter-spacing: 1.2px; }
+  .nh { font: 650 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #E8F1F2; }
+  .nd { font: 400 11.5px ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; fill: #9DB3BB; }
+  .node { fill: #0A2A38; stroke: #1C4A5C; stroke-width: 1.5; }
+  .link { stroke: #1C4A5C; stroke-width: 2; stroke-dasharray: 6 6; fill: none; animation: flow 1s linear infinite; }
+  .ev { font: 600 12px ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; fill: #001E2B; }
+  .card { fill: #0A2A38; stroke: #1C4A5C; stroke-width: 1.5; }
+  .ch { font: 650 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #E8F1F2; }
+  .cs { font: 400 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #9DB3BB; }
+  .big { font: 700 44px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #00ED64; }
+  .mid { font: 650 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #E8F1F2; }
+  .lab { font: 400 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #9DB3BB; }
+  .rowt { font: 400 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #E8F1F2; }
+  .rowe { font: 600 11.5px ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace; }
+  .foot { font: 400 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #9DB3BB; }
+  .st, .pk, .row { opacity: 0; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .st0, .row { opacity: 1 !important; } }
+  @keyframes st0 { 0%, 8.53% { opacity: 1; } 9.41%, 100% { opacity: 0; } }
+  .st0 { animation: st0 17.0s linear infinite; }
+  @keyframes st1 { 0%, 9.41% { opacity: 0; } 10.59%, 32.06% { opacity: 1; } 32.94%, 100% { opacity: 0; } }
+  .st1 { animation: st1 17.0s linear infinite; }
+  @keyframes st2 { 0%, 32.94% { opacity: 0; } 34.12%, 55.59% { opacity: 1; } 56.47%, 100% { opacity: 0; } }
+  .st2 { animation: st2 17.0s linear infinite; }
+  @keyframes st3 { 0%, 56.47% { opacity: 0; } 57.65%, 97.35% { opacity: 1; } 98.24%, 100% { opacity: 0; } }
+  .st3 { animation: st3 17.0s linear infinite; }
+  @keyframes pk0 { 0.00% { opacity: 0; transform: translateX(0); } 0.01% { opacity: 1; transform: translateX(0); } 9.41% { opacity: 1; transform: translateX(760px); } 11.47%, 100% { opacity: 0; transform: translateX(760px); } }
+  .pk0 { animation: pk0 17.0s cubic-bezier(.45,.05,.55,.95) infinite; }
+  @keyframes row0 { 0%, 9.41% { opacity: 0; transform: translateX(-10px); } 11.18%, 97.35% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; } }
+  .row0 { animation: row0 17.0s ease-out infinite; }
+  @keyframes pk1 { 0% { opacity: 0; transform: translateX(0); } 23.53% { opacity: 0; transform: translateX(0); } 24.41% { opacity: 1; transform: translateX(0); } 32.94% { opacity: 1; transform: translateX(760px); } 35.00%, 100% { opacity: 0; transform: translateX(760px); } }
+  .pk1 { animation: pk1 17.0s cubic-bezier(.45,.05,.55,.95) infinite; }
+  @keyframes row1 { 0%, 32.94% { opacity: 0; transform: translateX(-10px); } 34.71%, 97.35% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; } }
+  .row1 { animation: row1 17.0s ease-out infinite; }
+  @keyframes pk2 { 0% { opacity: 0; transform: translateX(0); } 47.06% { opacity: 0; transform: translateX(0); } 47.94% { opacity: 1; transform: translateX(0); } 56.47% { opacity: 1; transform: translateX(760px); } 58.53%, 100% { opacity: 0; transform: translateX(760px); } }
+  .pk2 { animation: pk2 17.0s cubic-bezier(.45,.05,.55,.95) infinite; }
+  @keyframes row2 { 0%, 56.47% { opacity: 0; transform: translateX(-10px); } 58.24%, 97.35% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; } }
+  .row2 { animation: row2 17.0s ease-out infinite; }
+  @keyframes pk3 { 0% { opacity: 0; transform: translateX(0); } 70.59% { opacity: 0; transform: translateX(0); } 71.47% { opacity: 1; transform: translateX(0); } 80.00% { opacity: 1; transform: translateX(760px); } 82.06%, 100% { opacity: 0; transform: translateX(760px); } }
+  .pk3 { animation: pk3 17.0s cubic-bezier(.45,.05,.55,.95) infinite; }
+  @keyframes row3 { 0%, 80.00% { opacity: 0; transform: translateX(-10px); } 81.76%, 97.35% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; } }
+  .row3 { animation: row3 17.0s ease-out infinite; }
+</style>
+<rect class="bg" width="960" height="450" rx="18"/>
+<rect x="30" y="26" width="128" height="22" rx="11" fill="#00ED64"/>
+<text class="tag" x="94" y="41.5" text-anchor="middle">BALANCE SERVICE</text>
+<text class="title" x="172" y="45">How a leave request moves a balance</text>
+<text class="sub" x="30" y="76">Every change arrives as an event, is applied exactly once, and leaves an entry you can audit.</text>
+<line class="link" x1="179.0" y1="168" x2="209.0" y2="168"/>
+<line class="link" x1="369.0" y1="168" x2="399.0" y2="168"/>
+<line class="link" x1="559.0" y1="168" x2="589.0" y2="168"/>
+<line class="link" x1="749.0" y1="168" x2="779.0" y2="168"/>
+<rect class="node" x="25.0" y="139.0" width="150" height="58" rx="12"/>
+<text class="nh" x="100" y="165" text-anchor="middle">Requests &amp;</text>
+<text class="nd" x="100" y="183" text-anchor="middle">Approvals</text>
+<rect class="node" x="215.0" y="139.0" width="150" height="58" rx="12"/>
+<text class="nh" x="290" y="165" text-anchor="middle">EventBridge</text>
+<text class="nd" x="290" y="183" text-anchor="middle">leaveflow-bus</text>
+<rect class="node" x="405.0" y="139.0" width="150" height="58" rx="12"/>
+<text class="nh" x="480" y="165" text-anchor="middle">SQS</text>
+<text class="nd" x="480" y="183" text-anchor="middle">balances-inbox</text>
+<rect class="node" x="595.0" y="139.0" width="150" height="58" rx="12"/>
+<text class="nh" x="670" y="165" text-anchor="middle">Lambda</text>
+<text class="nd" x="670" y="183" text-anchor="middle">balance-projection-fn</text>
+<rect class="node" x="785.0" y="139.0" width="150" height="58" rx="12"/>
+<text class="nh" x="860" y="165" text-anchor="middle">PostgreSQL</text>
+<text class="nd" x="860" y="183" text-anchor="middle">ledger + holds</text>
+<g class="pk pk0"><rect x="29.950000000000003" y="99" width="140" height="26" rx="13" fill="#38BDF8"/><text class="ev" x="100" y="116.5" text-anchor="middle">request.submitted</text></g>
+<g class="pk pk1"><rect x="33.599999999999994" y="99" width="133" height="26" rx="13" fill="#00ED64"/><text class="ev" x="100" y="116.5" text-anchor="middle">request.approved</text></g>
+<g class="pk pk2"><rect x="29.950000000000003" y="99" width="140" height="26" rx="13" fill="#FBBF24"/><text class="ev" x="100" y="116.5" text-anchor="middle">request.cancelled</text></g>
+<g class="pk pk3"><rect x="0.75" y="99" width="198" height="26" rx="13" fill="#94A3B8"/><text class="ev" x="100" y="116.5" text-anchor="middle">request.approved (repeat)</text></g>
+<rect class="card" x="30" y="222" width="290" height="190" rx="14"/>
+<text class="ch" x="50" y="252">Example balance</text>
+<text class="cs" x="50" y="271">One employee, Annual leave</text>
+<text class="lab" x="50" y="302">Available</text>
+<text class="lab" x="178" y="302">Balance</text>
+<text class="lab" x="252" y="302">Held</text>
+<g class="st st0"><text class="big" x="50" y="348">21</text><text class="mid" x="178" y="340">21</text><text class="mid" x="252" y="340">0</text></g>
+<g class="st st1"><text class="big" x="50" y="348">18</text><text class="mid" x="178" y="340">21</text><text class="mid" x="252" y="340">3</text></g>
+<g class="st st2"><text class="big" x="50" y="348">18</text><text class="mid" x="178" y="340">18</text><text class="mid" x="252" y="340">0</text></g>
+<g class="st st3"><text class="big" x="50" y="348">21</text><text class="mid" x="178" y="340">21</text><text class="mid" x="252" y="340">0</text></g>
+<text class="cs" x="50" y="390">available = balance − held</text>
+<rect class="card" x="340" y="222" width="590" height="190" rx="14"/>
+<text class="ch" x="360" y="252">What the service writes</text>
+<g class="row row0"><circle cx="366" cy="280" r="5" fill="#38BDF8"/><text class="rowe" x="380" y="284" fill="#38BDF8">request.submitted</text><text class="rowt" x="590" y="284">Hold 3 days in pending_holds</text></g>
+<g class="row row1"><circle cx="366" cy="314" r="5" fill="#00ED64"/><text class="rowe" x="380" y="318" fill="#00ED64">request.approved</text><text class="rowt" x="590" y="318">Release hold, ledger Deduction −3</text></g>
+<g class="row row2"><circle cx="366" cy="348" r="5" fill="#FBBF24"/><text class="rowe" x="380" y="352" fill="#FBBF24">request.cancelled</text><text class="rowt" x="590" y="352">Ledger Refund +3 (at most one per request)</text></g>
+<g class="row row3"><circle cx="366" cy="382" r="5" fill="#94A3B8"/><text class="rowe" x="380" y="386" fill="#94A3B8">request.approved (repeat)</text><text class="rowt" x="590" y="386">Already in processed_events: nothing written</text></g>
+<text class="foot" x="480.0" y="434" text-anchor="middle">Only events from trusted sources with valid fields are applied; anything else is rejected and logged.</text>
+</svg>
