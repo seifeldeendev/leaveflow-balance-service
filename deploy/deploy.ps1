@@ -161,7 +161,8 @@ $FnArn = Invoke-Aws lambda get-function --function-name $FnName --query Configur
 
 Step 'SQS event source mapping'
 foreach ($m in @(@{ arn = $QueueArn; name = 'balances-inbox' }, @{ arn = $AuditQueueArn; name = 'audit-inbox' })) {
-    if (Test-Aws lambda list-event-source-mappings --function-name $FnName --event-source-arn $m.arn --query 'EventSourceMappings[0].UUID' --output text) {
+    $uuid = "$(Invoke-Aws lambda list-event-source-mappings --function-name $FnName --event-source-arn $m.arn --query 'EventSourceMappings[0].UUID' --output text)".Trim()
+    if ($uuid -and $uuid -ne 'None') {
         Write-Host "  event source mapping already present for $($m.name)"
     } else {
         Invoke-Aws lambda create-event-source-mapping --function-name $FnName --event-source-arn $m.arn --batch-size 10 | Out-Null
