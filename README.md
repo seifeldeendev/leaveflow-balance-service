@@ -115,8 +115,11 @@ The service accepts only these sources and types. Anything else, or any event wi
 |---|---|
 | `leaveflow.requests` | `request.submitted`, `request.cancelled` |
 | `leaveflow.approvals` | `request.approved`, `request.rejected` |
+| `leaveflow.requests`, `leaveflow.approvals` | `audit` (through the separate `audit-inbox` queue) |
 
-Required fields: `eventId` and `requestId` (UUIDs), `employeeId`, `leaveType`, `startDate` and `endDate` (ISO dates), and `workingDays` (1–30). Messages that keep failing go to a dead-letter queue, which has a CloudWatch alarm.
+Required fields: `eventId` and `requestId` (UUIDs), `employeeId`, `leaveType`, `startDate` and `endDate` (ISO dates), and `workingDays` (1–30). Audit events need `eventId` (UUID), `actor`, `action`, `service` and `at` (a timestamp), and are written to `audit_log` once per `eventId`.
+
+Messages that keep failing go to a dead-letter queue (one per inbox), each with a CloudWatch alarm.
 
 ---
 
